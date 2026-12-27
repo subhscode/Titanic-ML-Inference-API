@@ -31,37 +31,50 @@ preprocessing_pipeline.ipynb
 
 ---
 
-# Day 6 – Real-Time ML Inference REST API & Capstone
+## How to Run the Project Locally
 
-## Project Overview
-Converted the trained Titanic Machine Learning model into a REST API using FastAPI and deployed it using Docker.
+### 1. Clone the Repository
 
-## Tasks Implemented
-- FastAPI application development
-- ML model loading using Joblib
-- REST API endpoint for predictions
-- Input validation using Pydantic
-- Survival and death probability prediction
-- API testing using Pytest
-- Docker image creation
-- Docker container deployment
-- API testing through Swagger UI
+git clone https://github.com/subhscode/Titanic-ML-Inference-API.git
 
-## API Endpoint
-POST /predict
+### 2. Navigate to Project Folder
 
-## Technologies Used
-- Python
-- Pandas
-- Scikit-Learn
-- FastAPI
-- Pydantic
-- Pytest
-- Docker
+cd Titanic-ML-Inference-API
 
-## Docker
-Image: titanic-ml-api
-Container: titanic-api
+### 3. Install Dependencies
 
-## API Documentation
+pip install -r requirements.txt
+
+### 4. Start the API
+
+python -m uvicorn app.main:app --reload
+
+### 5. Open API Documentation
+
 http://127.0.0.1:8000/docs
+
+## Run with Docker
+
+### Build Docker Image
+
+docker build -t titanic-ml-api .
+
+### Start Container
+
+docker run -d -p 8000:8000 --name titanic-api titanic-ml-api
+
+### Access API
+
+http://127.0.0.1:8000/docs
+
+## Example Prediction Input
+
+{
+  "Pclass": 3,
+  "Sex": "male",
+  "Age": 22,
+  "SibSp": 1,
+  "Parch": 0,
+  "Fare": 7.25,
+  "Embarked": "S"
+}
